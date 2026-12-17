@@ -1,43 +1,125 @@
-#cpu-chip,#cpu-panel{--cpu-tone:#16a34a;--cpu-bg:var(--SmartThemeBlurTintColor,#20212b);--cpu-ink:var(--SmartThemeBodyColor,#ededf6);color:var(--cpu-ink);background:var(--cpu-bg);backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,currentColor 24%,transparent);box-shadow:0 4px 18px #0003;font-variant-numeric:tabular-nums}
-#cpu-chip[data-state=warn],#cpu-panel[data-state=warn],#cpu-panel [data-state=warn]{--cpu-tone:#f59e0b}
-#cpu-chip[data-state=block],#cpu-panel[data-state=block],#cpu-panel [data-state=block]{--cpu-tone:#ef4444}
-#cpu-chip[data-state=unknown],#cpu-panel[data-state=unknown],#cpu-panel [data-state=unknown]{--cpu-tone:#9399a4}
+/* Copilot Usage
+   색·글꼴·블러·테두리·그림자는 SillyTavern 테마(사용자 설정 → UI 테마)를 따릅니다.
+   고정된 색은 상태색 네 가지뿐입니다: 정상 녹색 · 경고 주황 · 차단 빨강 · 조회 불가 회색. */
+#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu,.cpu-fallback{
+ --cpu-tone:#16a34a;
+ --cpu-ink:var(--SmartThemeBodyColor,#dcdcd2);
+ --cpu-tint:var(--SmartThemeBlurTintColor,#171717);
+ --cpu-line:var(--SmartThemeBorderColor,#00000080);
+ --cpu-well:var(--black30a,#0000004d);
+ --cpu-accent:var(--SmartThemeQuoteColor,#e18a24);
+}
+/* 상태색은 이 확장의 요소 안에서만 바뀝니다 */
+:is(#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu)[data-state=warn],#cpu-panel [data-state=warn]{--cpu-tone:#f59e0b}
+:is(#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu)[data-state=block],#cpu-panel [data-state=block]{--cpu-tone:#ef4444}
+:is(#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu)[data-state=unknown],#cpu-panel [data-state=unknown]{--cpu-tone:#9399a4}
+#cpu-panel [data-state=normal]{--cpu-tone:#16a34a}
+.cpu-icon,#cpu-chip svg{color:var(--cpu-tone);display:inline-grid;place-items:center;line-height:0;flex:none}
+
+/* ── 플로팅: 입력창과 같은 틴트·블러·테두리. 배경 투명도 슬라이더가 --cpu-alpha·--cpu-blur-scale을 정한다.
+   z-index는 채팅보다 위, SillyTavern 패널·팝업(2000~)보다 아래입니다. */
 #cpu-chip{
- position:fixed;z-index:3010;display:inline-flex;align-items:center;gap:4px;
+ position:fixed;z-index:100;display:inline-flex;align-items:center;gap:4px;
  box-sizing:border-box;margin:0;padding:5px 9px;min-width:0;min-height:0;
  width:max-content;height:auto;max-width:calc(100vw - 16px);appearance:none;
- font-family:inherit;font-size:calc(var(--mainFontSize,15px) * .8);line-height:1.3;
- border-radius:30px;white-space:nowrap;touch-action:none;user-select:none;cursor:grab;
- --cpu-alpha:88%;
- background:color-mix(in srgb,var(--cpu-bg) var(--cpu-alpha),transparent);
- border-color:color-mix(in srgb,currentColor calc(var(--cpu-alpha) * .16),transparent);
- box-shadow:0 2px 10px rgb(0 0 0 / calc(var(--cpu-alpha) * .18));
- backdrop-filter:blur(var(--cpu-blur,8px));-webkit-backdrop-filter:blur(var(--cpu-blur,8px));
+ color:var(--cpu-ink);font-family:var(--mainFontFamily,inherit);font-size:calc(var(--mainFontSize,15px) * .8);line-height:1.3;
+ border-radius:30px;white-space:nowrap;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;
+ font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;
+ --cpu-alpha:88%;--cpu-blur-scale:.88;
+ background:color-mix(in srgb,var(--cpu-tint) var(--cpu-alpha),transparent);
+ border:1px solid color-mix(in srgb,var(--cpu-line) var(--cpu-alpha),transparent);
+ box-shadow:0 2px 8px color-mix(in srgb,var(--SmartThemeShadowColor,#0008) calc(var(--cpu-alpha) * .6),transparent);
+ backdrop-filter:blur(calc(var(--SmartThemeBlurStrength,10px) * var(--cpu-blur-scale)));
+ -webkit-backdrop-filter:blur(calc(var(--SmartThemeBlurStrength,10px) * var(--cpu-blur-scale)));
 }
-#cpu-chip svg{width:1em;height:1em;flex:none}
-#cpu-chip b,#cpu-chip span{font-size:inherit;line-height:inherit}
-#cpu-chip b{font-weight:500}
-#cpu-panel #cpu-transparency{width:42%;padding:0;accent-color:#16a34a;touch-action:pan-y}
-#cpu-panel #cpu-percent{min-width:4ch;text-align:right}
 #cpu-chip[hidden]{display:none}
-#cpu-chip:before{content:"";position:absolute;inset:-8px 0}
-#cpu-chip svg,#cpu-panel svg{color:var(--cpu-tone)}
-#cpu-chip span{opacity:.55}
-#cpu-panel{box-sizing:border-box;border-radius:18px;padding:18px;width:min(94vw,405px);max-height:90dvh;margin:auto;overflow:auto;text-align:left;font-size:14px}
-#cpu-panel::backdrop{background:#09091088}
-#cpu-panel header,#cpu-panel label,#cpu-settings{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
-#cpu-panel header{margin-top:0;font-size:16px}
-#cpu-panel header b{flex:1}
-#cpu-panel button,#cpu-panel select,#cpu-panel input:not([type=checkbox]){border:1px solid #8886;padding:7px;border-radius:8px;background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;width:auto;font-size:14px;cursor:pointer}
-#cpu-panel option{background:var(--cpu-bg);color:var(--cpu-ink)}
-#cpu-panel input[type=number],#cpu-panel select{width:106px}
-#cpu-panel input[type=url]{width:100%;margin-top:8px}
-#cpu-panel input[type=checkbox]{accent-color:#16a34a;width:18px;height:18px}
-#cpu-panel small{opacity:.78;line-height:1.55;display:block;font-size:12px}
-#cpu-panel section{margin:18px 0 10px}
-#cpu-panel section b{font-size:18px}
-#cpu-panel progress{width:100%;height:9px;accent-color:var(--cpu-tone);display:block;margin:6px 0}
-#cpu-panel #cpu-monthBar{accent-color:#9991ee}
-#cpu-panel details,#cpu-panel summary,#cpu-panel #cpu-reset{margin:14px 0;cursor:pointer}
-#cpu-panel #cpu-info{background:#8882;padding:10px;border-radius:8px}
-#cpu-settings button{width:auto}
+#cpu-chip:before{content:"";position:absolute;inset:-8px 0} /* 터치 영역 확장 */
+#cpu-chip svg{width:1em;height:1em}
+#cpu-chip b,#cpu-chip span{font-size:inherit;line-height:inherit}
+#cpu-chip b{font-weight:600}
+#cpu-chip span{opacity:.6}
+#cpu-chip:focus-visible{outline:2px solid var(--cpu-ink);outline-offset:2px}
+
+/* ── 사용량 창 (틀은 SillyTavern Popup) ─────────────────────────── */
+#cpu-panel{display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--cpu-ink);padding-bottom:6px}
+#cpu-panel h3,#cpu-panel h4{margin:0}
+#cpu-panel h4{margin-top:6px;padding-top:8px;border-top:1px solid var(--cpu-line)}
+.cpu-head{display:flex;align-items:center;gap:8px;padding-right:28px} /* Popup의 닫기 버튼 자리 */
+.cpu-head .cpu-icon svg{width:22px;height:22px}
+.cpu-state{font-size:.78em;padding:1px 8px;border-radius:999px;border:1px solid var(--cpu-line);background:var(--cpu-well);color:var(--cpu-tone)}
+#cpu-panel .cpu-sync{margin:0 0 0 auto;width:auto;min-width:34px;min-height:32px}
+.cpu-dim{opacity:.7;line-height:1.45}
+.cpu-card{padding:9px 11px;border-radius:10px;border:1px solid var(--cpu-line);background:var(--cpu-well);display:flex;flex-direction:column;gap:2px}
+.cpu-card-head{display:flex;align-items:center;gap:6px;font-size:.85em;opacity:.8}
+.cpu-card-head small{margin-left:auto}
+.cpu-tag{font-size:.9em;padding:0 6px;border-radius:4px;border:1px dashed currentColor}
+.cpu-tag[hidden]{display:none}
+.cpu-big{font-variant-numeric:tabular-nums;opacity:.8}
+.cpu-big b{font-size:1.6em;opacity:1;color:var(--cpu-ink)}
+.cpu-bar{height:6px;border-radius:3px;background:color-mix(in srgb,var(--cpu-ink) 15%,transparent);overflow:hidden;margin:5px 0 3px}
+.cpu-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--cpu-tone)}
+#cpu-monthBar{background:var(--cpu-accent)} /* 월간 막대는 테마 강조색 */
+.cpu-info{font-size:.92em;line-height:1.45;padding:7px 10px;border-radius:5px;border:1px solid var(--cpu-line);border-left:3px solid var(--cpu-tone);background:var(--cpu-well)}
+.cpu-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.cpu-row>span:first-child{flex:none}
+.cpu-row .text_pole{width:130px;margin:0;min-height:34px}
+.cpu-row input.text_pole{text-align:right;font-variant-numeric:tabular-nums}
+.cpu-check{min-height:40px}
+.cpu-range{display:inline-flex;align-items:center;gap:8px;width:55%}
+#cpu-transparency{flex:1;min-width:0;margin:0;padding:0;accent-color:var(--cpu-accent);touch-action:pan-y}
+#cpu-percent{min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+#cpu-panel details summary{cursor:pointer;padding:6px 0}
+#cpu-panel details[open]{display:flex;flex-direction:column;gap:4px}
+#cpu-origin{margin:0}
+.cpu-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cpu-actions .menu_button{width:auto;margin:0;padding:4px 10px;min-height:34px}
+.cpu-diag{margin:0;padding:8px;font-size:.85em;white-space:pre-wrap;border-radius:5px;background:var(--cpu-well);border:1px solid var(--cpu-line)}
+.cpu-diag[hidden]{display:none}
+@supports (-webkit-touch-callout:none){#cpu-panel .text_pole{font-size:16px}} /* iOS 확대 방지 */
+
+/* 구버전 대체 창: .popup 테마 스타일 위에 크기만 지정 */
+.cpu-fallback{width:min(460px,calc(100dvw - 2em))}
+.cpu-fallback:not([open]){display:none}
+.cpu-fallback .cpu-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
+
+/* ── 확장 설정 서랍 · 마법봉 메뉴 ─────────────────────────────── */
+.cpu-drawer-title{display:inline-flex;align-items:center;gap:6px}
+#cpu-settings .inline-drawer-content{display:flex;flex-direction:column;gap:6px}
+.cpu-mini{opacity:.8;font-variant-numeric:tabular-nums}
+#cpu-settings details summary{cursor:pointer}
+.cpu-coverage table{width:100%;border-collapse:collapse;font-size:.85em;margin-top:4px}
+.cpu-coverage th,.cpu-coverage td{text-align:left;padding:2px 4px;border-bottom:1px solid var(--cpu-line)}
+#cpu-menu .cpu-icon svg{width:16px;height:16px}
+
+/* 0.1.3 · 사용량 요약과 설정 */
+#cpu-panel{--cpu-line:color-mix(in srgb,currentColor 15%,transparent);--cpu-well:color-mix(in srgb,currentColor 4%,transparent);gap:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#cpu-panel .cpu-head{padding:6px 30px 12px 0;border-bottom:1px solid var(--cpu-line)}
+.cpu-dot{width:11px;height:11px;border-radius:50%;background:var(--cpu-tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--cpu-tone) 20%,transparent)}
+.cpu-line{display:flex;align-items:center;gap:8px}
+.cpu-title{margin:6px 0 0}
+.cpu-title i{color:var(--cpu-accent)}
+.cpu-title small,.cpu-current .cpu-state{margin-left:auto}
+.cpu-title small{opacity:.7}
+#cpu-panel .cpu-card{padding:11px;gap:7px;min-width:0}
+#cpu-panel .cpu-server,.cpu-current{border:1px solid color-mix(in srgb,var(--cpu-accent) 55%,var(--cpu-line))}
+.cpu-address{border-top:1px solid var(--cpu-line);padding-top:9px;margin-top:3px}
+#cpu-origin{flex:1;min-width:0;font-family:monospace}
+#cpu-test{flex:none;width:auto;margin:0;gap:5px}
+.cpu-meter{display:grid;grid-template-columns:3.6em minmax(0,1fr) auto;align-items:center;gap:5px 9px;font-size:.94em}
+.cpu-meter small{grid-column:2/-1;opacity:.78}
+.cpu-meter>b{min-width:4em;text-align:right}
+.cpu-meter .cpu-bar{margin:0}
+.cpu-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#cpu-panel .cpu-stats .cpu-card{padding:9px 7px;gap:4px}
+.cpu-stats small{opacity:.78;font-size:.8em}
+.cpu-stats b{font-size:1.12em}
+#cpu-panel .cpu-prefs{background:var(--cpu-well);border:1px solid var(--cpu-line);border-radius:10px;padding:0 10px}
+#cpu-panel .cpu-prefs[open]{padding-bottom:12px}
+#cpu-panel .cpu-prefs>summary{display:block;list-style:none;background:color-mix(in srgb,currentColor 6%,transparent);font-weight:bold;padding:11px;margin:0 -10px;border-radius:9px}
+.cpu-prefs>summary::-webkit-details-marker{display:none}
+.cpu-prefs>summary:after{content:'⌄';float:right}
+.cpu-prefs[open]>summary:after{transform:rotate(180deg)}
+.cpu-current{padding:9px;font-size:.85em;border-radius:8px;margin:8px 0}
+.cpu-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;font-size:.87em}
+.cpu-grid select{display:block;width:100%;min-width:0;margin:5px 0}
+.cpu-menu-value{display:inline-flex;gap:4px;margin-left:auto}
