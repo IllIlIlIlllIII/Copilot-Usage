@@ -106,6 +106,7 @@ function init(){
  <label>하루 시작 시각<select id="cpu-hour">${Array.from({length:24},(_,i)=>'<option value="'+i+'">'+i+'시</option>').join('')}</select></label>
  <label>오늘만 제한 해제<input type="checkbox" id="cpu-skip"></label>
  <label>플로팅 표시<input type="checkbox" id="cpu-float"></label>
+ <label>배경 투명도<input id="cpu-transparency" type="range" min="0" max="100" step="1"><output id="cpu-percent" for="cpu-transparency"></output></label>
  <details><summary>연결 및 사용량 기준</summary>
  <small>copilot-api 서버 주소 · /usage 제외</small><input id="cpu-origin" type="url" required>
  <label>월 전체 보완값<input type="number" min="0.1" step="0.1" placeholder="자동" id="cpu-total"></label>
@@ -113,6 +114,17 @@ function init(){
  <small>credits_used가 없을 때만 사용합니다. GitHub와 단위를 대조하세요. 요청 횟수는 크레딧으로 계산할 수 없습니다.</small>
  <button id="cpu-reset">오늘 기준 재설정</button></details>
  <small>사용량 반영이 늦을 수 있어요. 차단은 연결 주소가 일치하는 Custom 채팅 생성에만 적용됩니다.</small>`;
+ const slider=$id('transparency');
+ slider.value=s.transparency??12;
+ function applyTransparency(){
+  const value=Number(slider.value);
+  chip.style.setProperty('--cpu-alpha',(100-value)+'%');
+  chip.style.setProperty('--cpu-blur',Math.min(8,(100-value)/11)+'px');
+  $id('percent').textContent=value+'%';
+ }
+ slider.oninput=applyTransparency;
+ slider.onchange=()=>{applyTransparency();s.transparency=Number(slider.value);save()};
+ applyTransparency();
  $id('close').onclick=()=>box.close();$id('sync').onclick=refresh;
  $id('reset').onclick=()=>{if(confirm('다음 조회값을 오늘의 시작점으로 정할까요? 오늘 표시량이 0부터 다시 계산됩니다.'))resetReading()};
  for(const id of ['origin','limit','warn','mode','hour','float','confirmed','total','skip']){
