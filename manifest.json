@@ -1,0 +1,13 @@
+{
+  "display_name": "Copilot Usage",
+  "version": "0.1.0",
+  "author": "Copilot Usage",
+  "loading_order": 90,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "generate_interceptor": "copilotUsageGuard",
+  "auto_update": false,
+  "homePage": "https://github.com/IllIlIlIlllIII/Copilot-Usage"
+}

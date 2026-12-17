@@ -1,0 +1,27 @@
+#cpu-chip,#cpu-panel{--cpu-tone:#16a34a;--cpu-bg:var(--SmartThemeBlurTintColor,#20212b);--cpu-ink:var(--SmartThemeBodyColor,#ededf6);color:var(--cpu-ink);background:var(--cpu-bg);backdrop-filter:blur(18px);border:1px solid color-mix(in srgb,currentColor 24%,transparent);box-shadow:0 4px 18px #0003;font-variant-numeric:tabular-nums}
+#cpu-chip[data-state=warn],#cpu-panel[data-state=warn],#cpu-panel [data-state=warn]{--cpu-tone:#f59e0b}
+#cpu-chip[data-state=block],#cpu-panel[data-state=block],#cpu-panel [data-state=block]{--cpu-tone:#ef4444}
+#cpu-chip[data-state=unknown],#cpu-panel[data-state=unknown],#cpu-panel [data-state=unknown]{--cpu-tone:#9399a4}
+#cpu-chip{position:fixed;z-index:3010;display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:30px;white-space:nowrap;font-size:13px;line-height:20px;touch-action:none;user-select:none;cursor:grab;min-width:0}
+#cpu-chip[hidden]{display:none}
+#cpu-chip:before{content:"";position:absolute;inset:-5px 0}
+#cpu-chip svg,#cpu-panel svg{color:var(--cpu-tone)}
+#cpu-chip span{opacity:.55}
+#cpu-panel{box-sizing:border-box;border-radius:18px;padding:18px;width:min(94vw,405px);max-height:90dvh;margin:auto;overflow:auto;text-align:left;font-size:14px}
+#cpu-panel::backdrop{background:#09091088}
+#cpu-panel header,#cpu-panel label,#cpu-settings{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+#cpu-panel header{margin-top:0;font-size:16px}
+#cpu-panel header b{flex:1}
+#cpu-panel button,#cpu-panel select,#cpu-panel input:not([type=checkbox]){border:1px solid #8886;padding:7px;border-radius:8px;background:color-mix(in srgb,currentColor 7%,transparent);color:inherit;width:auto;font-size:14px;cursor:pointer}
+#cpu-panel option{background:var(--cpu-bg);color:var(--cpu-ink)}
+#cpu-panel input[type=number],#cpu-panel select{width:106px}
+#cpu-panel input[type=url]{width:100%;margin-top:8px}
+#cpu-panel input[type=checkbox]{accent-color:#16a34a;width:18px;height:18px}
+#cpu-panel small{opacity:.78;line-height:1.55;display:block;font-size:12px}
+#cpu-panel section{margin:18px 0 10px}
+#cpu-panel section b{font-size:18px}
+#cpu-panel progress{width:100%;height:9px;accent-color:var(--cpu-tone);display:block;margin:6px 0}
+#cpu-panel #cpu-monthBar{accent-color:#9991ee}
+#cpu-panel details,#cpu-panel summary,#cpu-panel #cpu-reset{margin:14px 0;cursor:pointer}
+#cpu-panel #cpu-info{background:#8882;padding:10px;border-radius:8px}
+#cpu-settings button{width:auto}
