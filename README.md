@@ -1,4 +1,4 @@
-# Copilot Usage 0.1.3
+# Copilot Usage 0.1.4
 
 SillyTavern용 사용자 확장 시험판입니다. 별도 서버 플러그인 없이, 실행 중인 copilot-api에서 GitHub Copilot 사용량을 읽어 옵니다.
 

@@ -206,7 +206,7 @@ function init(){
  const meter=(id,title,aside)=>`<div class="cpu-meter"><span>${title}</span><div class="cpu-bar"><i id="cpu-${id}Bar"></i></div><b id="cpu-${id}Pct"></b>
  <small><span id="cpu-${id}"></span> · <span id="cpu-${id}Left"></span> ${aside}</small></div>`;
  const row=(label,control)=>`<label class="cpu-row"><span>${label}</span>${control}</label>`;
- box.innerHTML=`<div class="cpu-head"><span class="cpu-dot"></span><h3>Copilot Usage</h3><small class="cpu-dim">v0.1.3</small></div>
+ box.innerHTML=`<div class="cpu-head"><span class="cpu-dot"></span><h3>Copilot Usage</h3><small class="cpu-dim">v0.1.4</small></div>
  <section class="cpu-card cpu-server">
  <div class="cpu-line"><span class="cpu-icon">${icon}</span><b id="cpu-connected"></b>
  <button type="button" class="menu_button cpu-sync" id="cpu-sync" title="새로고침" aria-label="새로고침"><i class="fa-solid fa-rotate"></i></button></div>

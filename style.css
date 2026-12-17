@@ -123,3 +123,4 @@
 .cpu-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;font-size:.87em}
 .cpu-grid select{display:block;width:100%;min-width:0;margin:5px 0}
 .cpu-menu-value{display:inline-flex;gap:4px;margin-left:auto}
+.popup:has(#cpu-panel) .popup-button-close{top:10px!important;right:12px!important}
