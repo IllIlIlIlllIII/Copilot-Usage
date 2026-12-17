@@ -124,3 +124,15 @@
 .cpu-grid select{display:block;width:100%;min-width:0;margin:5px 0}
 .cpu-menu-value{display:inline-flex;gap:4px;margin-left:auto}
 .popup:has(#cpu-panel) .popup-button-close{top:10px!important;right:12px!important}
+
+/* 0.1.5 · 확장 설정 서랍 머리의 발광 완화
+   SillyTavern은 서랍 머리에 마우스를 올리거나 누르면 brightness(150%)를 줍니다. 진한 녹색 아이콘이 형광처럼 번져 눈이 아프므로,
+   이 확장의 머리만 115%로 낮추고 아이콘은 원래 색을 유지합니다. 터치 기기는 탭한 뒤 hover가 남아 계속 빛나므로 효과를 끕니다. */
+#extensions_settings #cpu-settings .inline-drawer-toggle.inline-drawer-header:hover,
+#extensions_settings2 #cpu-settings .inline-drawer-toggle.inline-drawer-header:hover{filter:brightness(115%)}
+#cpu-settings .inline-drawer-header:hover .cpu-icon{filter:brightness(87%)}
+@media (hover:none){
+ #extensions_settings #cpu-settings .inline-drawer-toggle.inline-drawer-header:hover,
+ #extensions_settings2 #cpu-settings .inline-drawer-toggle.inline-drawer-header:hover,
+ #cpu-settings .inline-drawer-header:hover .cpu-icon{filter:none}
+}

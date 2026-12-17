@@ -1,6 +1,8 @@
-# Copilot Usage 0.1.4
+# Copilot Usage 0.1.5
 
-SillyTavern용 사용자 확장 시험판입니다. 별도 서버 플러그인 없이, 실행 중인 copilot-api에서 GitHub Copilot 사용량을 읽어 옵니다.
+SillyTavern용 사용자 확장 시험판입니다. GitHub·Microsoft와 관계없는 비공식 프로젝트입니다. 별도 서버 플러그인 없이, 실행 중인 copilot-api에서 GitHub Copilot 사용량을 읽어 옵니다.
+
+![플로팅 예시](preview.png)
 
 채팅 입력창 위에 `1D 38.2 • 1M 28.2%`처럼 오늘 사용량과 이번 달 사용률을 한 줄로 띄웁니다. 플로팅을 누르면 사용량과 설정 창이 열립니다. **배경 투명도**는 0~100%로 조절할 수 있습니다. 기본값은 12%이고, 100%에서는 아이콘과 글자만 남습니다.
 
