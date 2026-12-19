@@ -1,7 +1,7 @@
 /* Copilot Usage
    색·글꼴·블러·테두리·그림자는 SillyTavern 테마(사용자 설정 → UI 테마)를 따릅니다.
    고정된 색은 상태색 네 가지뿐입니다: 정상 녹색 · 경고 주황 · 차단 빨강 · 조회 불가 회색. */
-#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu,.cpu-fallback{
+#cpu-chip,#cpu-panel,#cpu-settings,.cpu-fallback{
  --cpu-tone:#16a34a;
  --cpu-ink:var(--SmartThemeBodyColor,#dcdcd2);
  --cpu-tint:var(--SmartThemeBlurTintColor,#171717);
@@ -10,9 +10,9 @@
  --cpu-accent:var(--SmartThemeQuoteColor,#e18a24);
 }
 /* 상태색은 이 확장의 요소 안에서만 바뀝니다 */
-:is(#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu)[data-state=warn],#cpu-panel [data-state=warn]{--cpu-tone:#f59e0b}
-:is(#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu)[data-state=block],#cpu-panel [data-state=block]{--cpu-tone:#ef4444}
-:is(#cpu-chip,#cpu-panel,#cpu-settings,#cpu-menu)[data-state=unknown],#cpu-panel [data-state=unknown]{--cpu-tone:#9399a4}
+:is(#cpu-chip,#cpu-panel,#cpu-settings)[data-state=warn],#cpu-panel [data-state=warn]{--cpu-tone:#f59e0b}
+:is(#cpu-chip,#cpu-panel,#cpu-settings)[data-state=block],#cpu-panel [data-state=block]{--cpu-tone:#ef4444}
+:is(#cpu-chip,#cpu-panel,#cpu-settings)[data-state=unknown],#cpu-panel [data-state=unknown]{--cpu-tone:#9399a4}
 #cpu-panel [data-state=normal]{--cpu-tone:#16a34a}
 .cpu-icon,#cpu-chip svg{color:var(--cpu-tone);display:inline-grid;place-items:center;line-height:0;flex:none}
 
@@ -82,14 +82,13 @@
 .cpu-fallback:not([open]){display:none}
 .cpu-fallback .cpu-close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.7}
 
-/* ── 확장 설정 서랍 · 마법봉 메뉴 ─────────────────────────────── */
+/* ── 확장 설정 서랍 ─────────────────────────────── */
 .cpu-drawer-title{display:inline-flex;align-items:center;gap:6px}
-#cpu-settings .inline-drawer-content{display:flex;flex-direction:column;gap:6px}
+#cpu-settings .cpu-drawer-body{display:flex;flex-direction:column;gap:6px}
 .cpu-mini{opacity:.8;font-variant-numeric:tabular-nums}
 #cpu-settings details summary{cursor:pointer}
 .cpu-coverage table{width:100%;border-collapse:collapse;font-size:.85em;margin-top:4px}
 .cpu-coverage th,.cpu-coverage td{text-align:left;padding:2px 4px;border-bottom:1px solid var(--cpu-line)}
-#cpu-menu .cpu-icon svg{width:16px;height:16px}
 
 /* 0.1.3 · 사용량 요약과 설정 */
 #cpu-panel{--cpu-line:color-mix(in srgb,currentColor 15%,transparent);--cpu-well:color-mix(in srgb,currentColor 4%,transparent);gap:12px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -122,7 +121,6 @@
 .cpu-current{padding:9px;font-size:.85em;border-radius:8px;margin:8px 0}
 .cpu-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;font-size:.87em}
 .cpu-grid select{display:block;width:100%;min-width:0;margin:5px 0}
-.cpu-menu-value{display:inline-flex;gap:4px;margin-left:auto}
 .popup:has(#cpu-panel) .popup-button-close{top:10px!important;right:12px!important}
 
 /* 0.1.5 · 확장 설정 서랍 머리의 발광 완화

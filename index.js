@@ -77,14 +77,13 @@ globalThis.copilotUsageGuard=async(_chat,_size,abort,type)=>{
 
 function render(){
  const state=mode(),view=reading||last,d=view?.today,t=view?.total;
- chip.dataset.state=state;box.dataset.state=state;drawer.dataset.state=state;const m=document.getElementById('cpu-menu');if(m)m.dataset.state=state;
+ chip.dataset.state=state;box.dataset.state=state;drawer.dataset.state=state;
  const pct=usagePct(view?.used,t);
  const daily='<b>'+fmt(d)+'</b>', monthly='<b>'+pct+'</b>';
  const label=s.display==='monthly'?monthly:s.display==='daily'?daily:
   '<span>1D</span>'+daily+'<span>•</span><span>1M</span>'+monthly;
  const short=reading?label:error?'<span>조회 불가</span>':'<span>조회 중…</span>';
  chip.innerHTML=icon+short;
- const menuValue=m?.querySelector('.cpu-menu-value');if(menuValue)menuValue.innerHTML=short;
  $id('connected').textContent=reading?'Copilot API 연결됨':error?'사용량 조회 실패':'연결 확인 중';
  $id('active').textContent=matches(ctx(),s.origin)?'Copilot 대화 연결 사용 중':'다른 API 연결 사용 중';
  $id('time').textContent=reading?'조회 '+clock(reading.time):last?'이전 조회값':'';
@@ -206,7 +205,7 @@ function init(){
  const meter=(id,title,aside)=>`<div class="cpu-meter"><span>${title}</span><div class="cpu-bar"><i id="cpu-${id}Bar"></i></div><b id="cpu-${id}Pct"></b>
  <small><span id="cpu-${id}"></span> · <span id="cpu-${id}Left"></span> ${aside}</small></div>`;
  const row=(label,control)=>`<label class="cpu-row"><span>${label}</span>${control}</label>`;
- box.innerHTML=`<div class="cpu-head"><span class="cpu-dot"></span><h3>Copilot Usage</h3><small class="cpu-dim">v0.1.5</small></div>
+ box.innerHTML=`<div class="cpu-head"><span class="cpu-dot"></span><h3>Copilot Usage</h3><small class="cpu-dim">v0.1.6</small></div>
  <section class="cpu-card cpu-server">
  <div class="cpu-line"><span class="cpu-icon">${icon}</span><b id="cpu-connected"></b>
  <button type="button" class="menu_button cpu-sync" id="cpu-sync" title="새로고침" aria-label="새로고침"><i class="fa-solid fa-rotate"></i></button></div>
@@ -227,7 +226,7 @@ function init(){
  <label class="checkbox_label cpu-check"><input type="checkbox" id="cpu-float"><span>화면에 사용량 표시</span></label>
  <div class="cpu-grid"><label>표시 방식<select class="text_pole" id="cpu-display"><option value="monthly">월 사용률 (%)</option><option value="daily">오늘 사용량 (크레딧)</option><option value="both">1D 크레딧 • 1M %</option></select></label>
  <label>위치<select class="text_pole" id="cpu-pos"><option value="br">오른쪽 아래</option><option value="tr">오른쪽 위</option><option value="tl">왼쪽 위</option><option value="bl">왼쪽 아래</option><option value="drag" disabled>직접 이동</option></select></label></div>
- <small class="cpu-dim">끌어서 옮긴 위치는 이 기기에 저장됩니다. 마법봉 메뉴에도 같은 사용량이 표시됩니다.</small>
+ <small class="cpu-dim">끌어서 옮긴 위치는 이 기기에 저장됩니다.</small>
  ${row('배경 투명도','<span class="cpu-range"><input id="cpu-transparency" type="range" min="0" max="100" step="1"><output id="cpu-percent" for="cpu-transparency"></output></span>')}
  <h4>일일 설정</h4>
  ${row('동작','<select class="text_pole" id="cpu-mode"><option value="off">끔</option><option value="warn">경고만</option><option value="block">차단</option></select>')}
@@ -286,15 +285,11 @@ function init(){
  // 확장 설정: 다른 확장과 같은 접이식 서랍
  drawer=document.createElement('div');drawer.id='cpu-settings';drawer.className='inline-drawer';
  drawer.innerHTML=`<div class="inline-drawer-toggle inline-drawer-header"><b class="cpu-drawer-title"><span class="cpu-icon">${icon}</span>Copilot Usage</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
- <div class="inline-drawer-content"><small class="cpu-mini"></small>
+ <div class="inline-drawer-content" style="display:none"><div class="cpu-drawer-body"><small class="cpu-mini"></small>
  <div class="cpu-actions"><button type="button" class="menu_button" data-open>사용량과 설정 열기</button></div>
- <details><summary>생성 검사 기록</summary><div class="cpu-coverage"></div></details></div>`;
+ <details><summary>생성 검사 기록</summary><div class="cpu-coverage"></div></details></div></div>`;
  mini=drawer.querySelector('.cpu-mini');drawer.querySelector('[data-open]').onclick=openPanel;
  (document.querySelector('#extensions_settings')||document.querySelector('#extensions_settings2')||document.body).append(drawer);
- const menu=document.createElement('div');menu.id='cpu-menu';menu.className='list-group-item flex-container flexGap5 interactable';menu.tabIndex=0;menu.setAttribute('role','button');
- menu.innerHTML='<span class="cpu-icon extensionsMenuExtensionButton">'+icon+'</span>Copilot Usage <small class="cpu-menu-value"></small>';menu.onclick=openPanel;
- menu.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPanel()}};
- document.querySelector('#extensionsMenu')?.append(menu);
  drag();renderCoverage();render();refresh();
  setInterval(()=>{if(!document.hidden&&(s.float||isOpen()))refresh();else render()},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});

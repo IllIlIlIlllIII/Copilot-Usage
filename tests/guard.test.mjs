@@ -10,6 +10,7 @@ test('extension startup, floating, popup, guard, coverage and recovery',async()=
  Object.assign(globalThis,{window:globalThis,innerWidth:390,innerHeight:800,addEventListener(){},setInterval(){},jQuery:f=>f(),SillyTavern:{getContext:()=>ctx},document:{querySelector:sel=>sel==='#cpu-panel'?null:el(sel),getElementById:id=>el('#'+id),body:{append(){}},createElement:tag=>{const e=el(tag+nodes.length);nodes.push(e);return e},addEventListener(){}},fetch:async()=>{calls++;if(n===null)throw Error('offline');return {ok:true,json:async()=>({quota_snapshots:{premium_interactions:{credits_used:n,entitlement:1500}}})}}});
  Object.defineProperty(globalThis,'localStorage',{value:{getItem:k=>store[k]??null,setItem:(k,v)=>{store[k]=v}},configurable:true});
  await import('../index.js');
+ assert.match(nodes[3].innerHTML,/inline-drawer-content" style="display:none"/);assert.equal(typeof el('[data-open]').onclick,'function');assert.ok(!nodes.some(n=>n.id==='cpu-menu'));
  const run=type=>globalThis.copilotUsageGuard([],0,()=>blocked++,type);
  await run();const [chip,,fallback]=nodes;assert.equal(chip.dataset.state,'normal');assert.match(chip.innerHTML,/1D.*1M.*0[.]7%/);
  const display=el('#cpu-display');display.checkValidity=()=>true;
@@ -17,7 +18,6 @@ test('extension startup, floating, popup, guard, coverage and recovery',async()=
   display.value=choice;await display.onchange();
   assert.equal(config.display,choice);
   assert.equal(chip.innerHTML.replace(/<[^>]+>/g,''),expected);
-  assert.equal(el('.cpu-menu-value').innerHTML.replace(/<[^>]+>/g,''),expected);
  }
  assert.doesNotMatch(nodes[1].innerHTML,/모델|추론/);
  assert.match(nodes[1].innerHTML,/cpu-prefs/);
